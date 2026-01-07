@@ -95,7 +95,7 @@ const DatabaseSchema: React.FC = () => {
           </div>
           <h1 className="text-4xl font-bold text-slate-900 mb-4">Database Schema</h1>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            Visual representation of the RakhtSetu data model. The platform uses a NoSQL document structure (MongoDB) optimized for geospatial queries and real-time updates.
+            Visual representation of the RakhtDaan data model. The platform uses a NoSQL document structure (MongoDB) optimized for geospatial queries and real-time updates.
           </p>
         </div>
 
@@ -106,54 +106,53 @@ const DatabaseSchema: React.FC = () => {
               {/* Card Header */}
               <div className="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
                 <div>
-                   <h3 className="font-bold text-lg text-slate-800 flex items-center gap-2">
-                     <Table className="w-4 h-4 text-slate-500" />
-                     {collection.name}
-                   </h3>
-                   <p className="text-xs text-slate-500 mt-1">{collection.description}</p>
+                  <h3 className="font-bold text-lg text-slate-800 flex items-center gap-2">
+                    <Table className="w-4 h-4 text-slate-500" />
+                    {collection.name}
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1">{collection.description}</p>
                 </div>
               </div>
 
               {/* Fields List */}
               <div className="divide-y divide-slate-100 text-sm">
-                 {collection.fields.map((field, idx) => (
-                    <div key={idx} className="p-3 hover:bg-slate-50 transition-colors flex items-start justify-between gap-4 group">
-                       {/* Left: Name & Type */}
-                       <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-1">
-                             <span className="text-slate-400">{field.icon}</span>
-                             <span className="font-mono font-semibold text-indigo-900">{field.name}</span>
-                             {field.relation && (
-                                <span className="flex items-center gap-1 text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded border border-blue-100">
-                                   <LinkIcon className="w-3 h-3" /> Ref: {field.relation}
-                                </span>
-                             )}
-                          </div>
-                          {field.desc && (
-                             <p className="text-slate-500 text-xs pl-5">{field.desc}</p>
-                          )}
-                       </div>
-
-                       {/* Right: Type & Constraints */}
-                       <div className="text-right shrink-0">
-                          <span className="font-mono text-xs text-slate-500 block mb-1">{field.type}</span>
-                          <div className="flex flex-wrap justify-end gap-1">
-                             {field.constraints?.map(c => (
-                                <span key={c} className={`text-[10px] px-1.5 rounded border ${
-                                   c === 'PK' ? 'bg-amber-50 text-amber-700 border-amber-100 font-bold' :
-                                   c === 'Unique' ? 'bg-purple-50 text-purple-700 border-purple-100' :
-                                   c === 'Required' ? 'bg-red-50 text-red-700 border-red-100' :
-                                   'bg-slate-100 text-slate-600 border-slate-200'
-                                }`}>
-                                   {c}
-                                </span>
-                             ))}
-                          </div>
-                       </div>
+                {collection.fields.map((field, idx) => (
+                  <div key={idx} className="p-3 hover:bg-slate-50 transition-colors flex items-start justify-between gap-4 group">
+                    {/* Left: Name & Type */}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-slate-400">{field.icon}</span>
+                        <span className="font-mono font-semibold text-indigo-900">{field.name}</span>
+                        {field.relation && (
+                          <span className="flex items-center gap-1 text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded border border-blue-100">
+                            <LinkIcon className="w-3 h-3" /> Ref: {field.relation}
+                          </span>
+                        )}
+                      </div>
+                      {field.desc && (
+                        <p className="text-slate-500 text-xs pl-5">{field.desc}</p>
+                      )}
                     </div>
-                 ))}
+
+                    {/* Right: Type & Constraints */}
+                    <div className="text-right shrink-0">
+                      <span className="font-mono text-xs text-slate-500 block mb-1">{field.type}</span>
+                      <div className="flex flex-wrap justify-end gap-1">
+                        {field.constraints?.map(c => (
+                          <span key={c} className={`text-[10px] px-1.5 rounded border ${c === 'PK' ? 'bg-amber-50 text-amber-700 border-amber-100 font-bold' :
+                              c === 'Unique' ? 'bg-purple-50 text-purple-700 border-purple-100' :
+                                c === 'Required' ? 'bg-red-50 text-red-700 border-red-100' :
+                                  'bg-slate-100 text-slate-600 border-slate-200'
+                            }`}>
+                            {c}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
-              
+
               {/* Card Footer decorative */}
               <div className="mt-auto h-1 bg-gradient-to-r from-indigo-500 to-purple-500 opacity-50"></div>
             </div>
@@ -162,21 +161,21 @@ const DatabaseSchema: React.FC = () => {
 
         {/* Legend */}
         <div className="mt-12 border-t border-slate-200 pt-8">
-           <h4 className="text-sm font-bold text-slate-900 mb-4 uppercase tracking-wide">Legend</h4>
-           <div className="flex flex-wrap gap-6 text-sm text-slate-600">
-              <div className="flex items-center gap-2">
-                 <Key className="w-4 h-4 text-amber-500" /> <span>Primary Key (PK)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                 <LinkIcon className="w-4 h-4 text-blue-500" /> <span>Foreign Key / Reference</span>
-              </div>
-              <div className="flex items-center gap-2">
-                 <MapPin className="w-4 h-4 text-slate-500" /> <span>Geospatial Data</span>
-              </div>
-              <div className="flex items-center gap-2">
-                 <span className="px-2 py-0.5 bg-purple-50 text-purple-700 border border-purple-100 rounded text-xs">Unique</span> <span>Unique Constraint</span>
-              </div>
-           </div>
+          <h4 className="text-sm font-bold text-slate-900 mb-4 uppercase tracking-wide">Legend</h4>
+          <div className="flex flex-wrap gap-6 text-sm text-slate-600">
+            <div className="flex items-center gap-2">
+              <Key className="w-4 h-4 text-amber-500" /> <span>Primary Key (PK)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <LinkIcon className="w-4 h-4 text-blue-500" /> <span>Foreign Key / Reference</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-slate-500" /> <span>Geospatial Data</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="px-2 py-0.5 bg-purple-50 text-purple-700 border border-purple-100 rounded text-xs">Unique</span> <span>Unique Constraint</span>
+            </div>
+          </div>
         </div>
 
       </div>

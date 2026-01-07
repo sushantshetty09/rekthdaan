@@ -6,17 +6,17 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import QuickActions from './components/QuickActions';
 import Stats from './components/Stats';
-import WhyDonate from './components/WhyDonate';
+
 import HowItWorks from './components/HowItWorks';
 import Emergency from './components/Emergency';
-import Testimonials from './components/Testimonials';
+
 import Footer from './components/Footer';
 import DonorRegister from './components/DonorRegister';
 import EmergencyRequest from './components/EmergencyRequest';
 import DonorDashboard from './components/DonorDashboard';
 import FindDonors from './components/FindDonors';
 import Campaigns from './components/Campaigns';
-import FeaturedCampaigns from './components/FeaturedCampaigns';
+
 import AdminDashboard from './components/AdminDashboard';
 import ApiDocs from './components/ApiDocs';
 import DatabaseSchema from './components/DatabaseSchema';
@@ -80,11 +80,11 @@ const AppContent: React.FC = () => {
             <Hero onNavigate={navigateTo} />
             <QuickActions onNavigate={navigateTo} />
             <Stats />
-            <FeaturedCampaigns onNavigate={navigateTo} />
-            <WhyDonate />
+
+
             <HowItWorks />
             <Emergency onNavigate={navigateTo} />
-            <Testimonials />
+
           </>
         );
     }
@@ -138,7 +138,7 @@ const AppContent: React.FC = () => {
             </div>
           </div>
           <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight animate-fadeInUp">
-            Rakht<span className="text-red-600">Setu</span>
+            Rakht<span className="text-red-600">Daan</span>
           </h1>
           <p className="text-slate-400 font-medium mt-2 tracking-wide animate-fadeInUp" style={{animationDelay: '0.2s'}}>Bridging Lives, One Drop at a Time</p>
        </div>

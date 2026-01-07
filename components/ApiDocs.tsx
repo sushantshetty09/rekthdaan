@@ -262,9 +262,9 @@ const ApiDocs: React.FC = () => {
             <Terminal className="w-8 h-8" />
             <span className="font-mono font-bold">v1.0.0</span>
           </div>
-          <h1 className="text-4xl font-bold mb-4">RakhtSetu API Documentation</h1>
+          <h1 className="text-4xl font-bold mb-4">RakhtDaan API Documentation</h1>
           <p className="text-slate-400 max-w-2xl text-lg">
-            Comprehensive guide for developers to integrate with the RakhtSetu platform. 
+            Comprehensive guide for developers to integrate with the RakhtDaan platform.
             Our API follows RESTful principles and returns JSON responses.
           </p>
         </div>
@@ -281,11 +281,10 @@ const ApiDocs: React.FC = () => {
                   <button
                     key={section.id}
                     onClick={() => scrollToSection(section.id)}
-                    className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                      activeSection === section.id
+                    className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${activeSection === section.id
                         ? 'bg-brand-50 text-brand-700'
                         : 'text-slate-600 hover:bg-slate-100'
-                    }`}
+                      }`}
                   >
                     <span className={activeSection === section.id ? 'text-brand-600' : 'text-slate-400'}>
                       {section.icon}
@@ -295,13 +294,13 @@ const ApiDocs: React.FC = () => {
                 ))}
               </nav>
             </div>
-            
+
             <div className="bg-slate-100 rounded-xl p-4">
               <h4 className="text-sm font-bold text-slate-900 mb-2">Need Help?</h4>
               <p className="text-xs text-slate-500 mb-3">
                 Contact our developer support team for API key access and integration assistance.
               </p>
-              <a href="mailto:dev@rakhtsetu.com" className="text-xs font-bold text-brand-600 hover:text-brand-700">
+              <a href="mailto:dev@rakhtdaan.com" className="text-xs font-bold text-brand-600 hover:text-brand-700">
                 Contact Support &rarr;
               </a>
             </div>
@@ -322,7 +321,7 @@ const ApiDocs: React.FC = () => {
               <div className="space-y-12">
                 {section.endpoints.map((endpoint) => (
                   <div key={endpoint.id} className="grid lg:grid-cols-2 gap-8">
-                    
+
                     {/* Left Col: Info */}
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
@@ -331,7 +330,7 @@ const ApiDocs: React.FC = () => {
                           {endpoint.path}
                         </code>
                       </div>
-                      
+
                       <h3 className="text-lg font-bold text-slate-900">{endpoint.title}</h3>
                       <p className="text-slate-600 leading-relaxed">{endpoint.description}</p>
 
@@ -370,17 +369,17 @@ const ApiDocs: React.FC = () => {
                       )}
 
                       <div className="mt-6">
-                         <h4 className="text-sm font-bold text-slate-900 mb-3 uppercase tracking-wide">Response Codes</h4>
-                         <div className="space-y-2">
-                            {endpoint.codes.map(code => (
-                               <div key={code.code} className="flex items-center gap-3 text-sm">
-                                  <span className={`font-mono font-bold w-10 ${code.code >= 200 && code.code < 300 ? 'text-green-600' : 'text-red-600'}`}>
-                                    {code.code}
-                                  </span>
-                                  <span className="text-slate-600">{code.desc}</span>
-                               </div>
-                            ))}
-                         </div>
+                        <h4 className="text-sm font-bold text-slate-900 mb-3 uppercase tracking-wide">Response Codes</h4>
+                        <div className="space-y-2">
+                          {endpoint.codes.map(code => (
+                            <div key={code.code} className="flex items-center gap-3 text-sm">
+                              <span className={`font-mono font-bold w-10 ${code.code >= 200 && code.code < 300 ? 'text-green-600' : 'text-red-600'}`}>
+                                {code.code}
+                              </span>
+                              <span className="text-slate-600">{code.desc}</span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
 
